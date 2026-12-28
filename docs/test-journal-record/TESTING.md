@@ -1,6 +1,6 @@
 # test-journal-record tests
 
-Shared rules, deadlines and quality gates: [TESTING.md](../TESTING.md).
+Shared rules, deadlines and quality gates: [TESTING.md](https://github.com/Slopinux/slopinux/blob/main/docs/TESTING.md).
 
 - `make test-journal-record-test` (part of `make check`) — the program always uses the socket of
   `sloplogd`, so this runs its source with another one (`tests/test-journal-record/at-path.c`), on
@@ -16,7 +16,7 @@ Shared rules, deadlines and quality gates: [TESTING.md](../TESTING.md).
 
 ## Suites that stay in Slopinux/slopinux
 
-They boot the Stage 6 image, with programs of many components ([TESTING.md](../TESTING.md)):
+They boot the Stage 6 image, with programs of many components ([TESTING.md](https://github.com/Slopinux/slopinux/blob/main/docs/TESTING.md)):
 
 - `run-test-stage6-system` and `run-test-stage6-system-ubsan` record a message in the first boot
   and read it with `sloplog` in the second.
