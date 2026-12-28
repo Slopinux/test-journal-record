@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""What stage6-journal-record sends to sloplogd, and what it refuses, on the host.
+"""What test-journal-record sends to sloplogd, and what it refuses, on the host.
 
 The program always uses /run/slop/log.sock. PROGRAM is its source with another socket (at-path.c),
 on which this test listens. The expected bytes are those of a managed record in
@@ -24,7 +24,7 @@ def check(ok, what):
     global checks
     checks += 1
     if not ok:
-        sys.exit(f"stage6-journal-record-test: FAIL: {what}")
+        sys.exit(f"test-journal-record-test: FAIL: {what}")
 
 
 def start(*arguments):
@@ -41,10 +41,10 @@ def test_links():
     """Another run of this test, with a link where its files used to be: `test` in the build
     directory, or the entry in it. What the link leads to must stay as it is. That run ends at its
     first check, because its program is `false`."""
-    for place in ("test", "test/stage6-journal-record"):
-        with tempfile.TemporaryDirectory(dir=BUILD, prefix="stage6-journal-record-test-") as work:
+    for place in ("test", "test/test-journal-record"):
+        with tempfile.TemporaryDirectory(dir=BUILD, prefix="test-journal-record-test-") as work:
             outside, build = Path(work, "outside"), Path(work, "build")
-            for path in (outside, outside / "stage6-journal-record"):
+            for path in (outside, outside / "test-journal-record"):
                 path.mkdir()
                 (path / "marker").write_text("of somebody else")
             outside.chmod(0o750)
@@ -68,7 +68,7 @@ def main():
     # Nobody listens, and there is no socket at all.
     status, output, errors = end(start("alice", "hello"))
     check((status, output, errors)
-          == (1, b"", "stage6-journal-record: connect: No such file or directory\n"),
+          == (1, b"", "test-journal-record: connect: No such file or directory\n"),
           f"without a socket: {status} {output} {errors}")
 
     server = socket.socket(socket.AF_UNIX)
@@ -102,7 +102,7 @@ def main():
     server.setblocking(False)
     for arguments in ((), ("a",), ("a", "b", "c"), ("", "b"), ("s" * 64, "b")):
         found = end(start(*arguments))
-        check(found == (2, b"", "usage: stage6-journal-record SERVICE MESSAGE\n"),
+        check(found == (2, b"", "usage: test-journal-record SERVICE MESSAGE\n"),
               f"arguments {arguments}: {found}")
         try:
             server.accept()
@@ -110,12 +110,12 @@ def main():
         except BlockingIOError:
             pass
     test_links()
-    print(f"stage6-journal-record-test: PASS ({checks} checks)")
+    print(f"test-journal-record-test: PASS ({checks} checks)")
 
 
 if __name__ == "__main__":
     PROGRAM, BUILD = (Path(argument).resolve() for argument in sys.argv[1:])
     # New, so that nothing which is there already, or behind a link, is written or removed.
-    with tempfile.TemporaryDirectory(dir=BUILD, prefix="stage6-journal-record-test-") as directory:
+    with tempfile.TemporaryDirectory(dir=BUILD, prefix="test-journal-record-test-") as directory:
         os.chdir(directory)
         main()

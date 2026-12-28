@@ -1,9 +1,9 @@
-# stage6-journal-record tests
+# test-journal-record tests
 
 Shared rules, deadlines and quality gates: [TESTING.md](../TESTING.md).
 
-- `make stage6-journal-record-test` (part of `make check`) — the program always uses the socket of
-  `sloplogd`, so this runs its source with another one (`tests/stage6-journal-record/at-path.c`), on
+- `make test-journal-record-test` (part of `make check`) — the program always uses the socket of
+  `sloplogd`, so this runs its source with another one (`tests/test-journal-record/at-path.c`), on
   which the test listens. The header must have the service, the program's own process number, the
   time now and the length of the message, and exactly the message must follow: a short one, an
   empty one, one with line breaks that look like a header, and 100,000 bytes. Wrong arguments must
@@ -11,7 +11,7 @@ Shared rules, deadlines and quality gates: [TESTING.md](../TESTING.md).
   works in a new directory below `build/`; if `build/test` or an entry in it is a link, it must
   change nothing behind it.
 - In its own repository `make run-tests` boots Slopinux in QEMU and runs
-  `tests/stage6-journal-record/boot.sl`: root records two messages with the real program, and
+  `tests/test-journal-record/boot.sl`: root records two messages with the real program, and
   `sloplogd` must write both to its journal. Here `make run-test-sdk` runs it.
 
 ## Suites that stay in Slopinux/slopinux

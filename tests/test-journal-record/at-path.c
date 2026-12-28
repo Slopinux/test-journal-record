@@ -1,8 +1,8 @@
 /*
- * stage6-journal-record with another socket, for test_record.py: the program's own source, but
+ * test-journal-record with another socket, for test_record.py: the program's own source, but
  * connect() goes to the socket SOCKET instead of sloplogd's. So it can run on the build host.
  *
- * usage: stage6-journal-record-at-path SOCKET [ARGUMENT...]
+ * usage: test-journal-record-at-path SOCKET [ARGUMENT...]
  */
 #include <stddef.h>
 #include <string.h>
@@ -30,7 +30,7 @@ static int test_connect(int fd, const struct sockaddr *address, socklen_t length
 #define connect test_connect
 #define main program_main
 int program_main(int argc, char **argv);
-#include "../../stage6-journal-record/journal-record.c"
+#include "../../test-journal-record/journal-record.c"
 #undef main
 
 int main(int argc, char **argv)

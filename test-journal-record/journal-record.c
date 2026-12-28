@@ -3,7 +3,7 @@
  * /run/slop/log.sock. It is installed only in the two-boot test image and proves that
  * a record written in boot 1 is returned by sloplog in boot 2.
  *
- * Usage: stage6-journal-record SERVICE MESSAGE
+ * Usage: test-journal-record SERVICE MESSAGE
  */
 
 #include <errno.h>
@@ -27,17 +27,17 @@ int main(int argc, char **argv)
     int fd;
 
     if (argc != 3 || argv[1][0] == '\0' || strlen(argv[1]) >= 64) {
-        (void)fprintf(stderr, "usage: stage6-journal-record SERVICE MESSAGE\n");
+        (void)fprintf(stderr, "usage: test-journal-record SERVICE MESSAGE\n");
         return 2;
     }
     if (clock_gettime(CLOCK_REALTIME, &now) != 0) {
-        (void)fprintf(stderr, "stage6-journal-record: clock: %s\n",
+        (void)fprintf(stderr, "test-journal-record: clock: %s\n",
                       strerror(errno));
         return 1;
     }
     fd = socket(AF_UNIX, SOCK_STREAM, 0);
     if (fd < 0) {
-        (void)fprintf(stderr, "stage6-journal-record: socket: %s\n",
+        (void)fprintf(stderr, "test-journal-record: socket: %s\n",
                       strerror(errno));
         return 1;
     }
@@ -49,7 +49,7 @@ int main(int argc, char **argv)
     }
     memcpy(address.sun_path, SLOPLOG_INGEST_SOCKET, strlen(SLOPLOG_INGEST_SOCKET) + 1);
     if (connect(fd, (struct sockaddr *)&address, sizeof address) != 0) {
-        (void)fprintf(stderr, "stage6-journal-record: connect: %s\n",
+        (void)fprintf(stderr, "test-journal-record: connect: %s\n",
                       strerror(errno));
         (void)close(fd);
         return 1;
@@ -62,13 +62,13 @@ int main(int argc, char **argv)
     if (header_len < 0 || (size_t)header_len >= sizeof header ||
         slop_write_all(fd, header, (size_t)header_len) != 0 ||
         slop_write_all(fd, argv[2], strlen(argv[2])) != 0) {
-        (void)fprintf(stderr, "stage6-journal-record: write: %s\n",
+        (void)fprintf(stderr, "test-journal-record: write: %s\n",
                       strerror(errno));
         (void)close(fd);
         return 1;
     }
     if (close(fd) != 0) {
-        (void)fprintf(stderr, "stage6-journal-record: close: %s\n",
+        (void)fprintf(stderr, "test-journal-record: close: %s\n",
                       strerror(errno));
         return 1;
     }

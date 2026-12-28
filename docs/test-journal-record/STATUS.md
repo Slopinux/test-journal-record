@@ -1,4 +1,4 @@
-# stage6-journal-record status
+# test-journal-record status
 
 Only verified facts, current state only: replace outdated text, do not add a log
 (AGENTS.md §2). Older evidence: [STATUS-ARCHIVE.md](../STATUS-ARCHIVE.md).
@@ -10,13 +10,13 @@ Only verified facts, current state only: replace outdated text, do not add a log
 
 ## State
 
-### stage6-journal-record
+### test-journal-record
 
 - **State:** SYSTEM-TESTED
 - **Implemented:** sends one record to `/run/slop/log.sock`, for the two-boot suite of the Stage 6 image
 - **Missing:** nothing. The protocol is in `sloplogd`'s header `sloplogd/include/sloplogd.h`; its own repository will pin it at a release (D-272)
-- **Builds:** `make stage6-journal-record`; package `stage6-journal-record` with `bin/stage6-journal-record`, `test-only`: never in an official channel (D-265)
-- **Tests:** `stage6-journal-record-test` 30 checks PASS 2026-12-25; whole image: `run-test-stage6-system`
+- **Builds:** `make test-journal-record`; package `test-journal-record` with `bin/test-journal-record`, `test-only`: never in an official channel (D-265)
+- **Tests:** `test-journal-record-test` 30 checks PASS 2026-12-25; whole image: `run-test-stage6-system`
 - **Known problems:** none recorded
 
 ## Known issues
