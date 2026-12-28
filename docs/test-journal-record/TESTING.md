@@ -10,9 +10,9 @@ Shared rules, deadlines and quality gates: [TESTING.md](https://github.com/Slopi
   be refused before it connects, and without a socket it must not say that it recorded something. It
   works in a new directory below `build/`; if `build/test` or an entry in it is a link, it must
   change nothing behind it.
-- In its own repository `make run-tests` boots Slopinux in QEMU and runs
+- `make run-tests` boots Slopinux in QEMU and runs
   `tests/test-journal-record/boot.sl`: root records two messages with the real program, and
-  `sloplogd` must write both to its journal. Here `make run-test-sdk` runs it.
+  `sloplogd` must write both to its journal. In Slopinux/slopinux `make run-test-sdk` runs it too.
 
 ## Suites that stay in Slopinux/slopinux
 
